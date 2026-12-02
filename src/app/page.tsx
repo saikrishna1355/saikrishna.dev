@@ -4,6 +4,9 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import profilePic from "../../public/profile.jpg";
 import ChatBot from "../components/ChatBot";
+import ThemeToggle from "../components/ThemeToggle";
+import CopyEmail from "../components/CopyEmail";
+import ContactModal from "../components/ContactModal";
 import ProjectCard from "../components/ProjectCard";
 import { projects } from "../data/projects";
 
@@ -61,7 +64,7 @@ export default function Home() {
       <nav className="nav wrap">
         <a className="brand" href="#top">SAI KRISHNA MUPPURI<span>.</span></a>
         <div className="nav-links"><a href="#work">Work</a><a href="#about">About</a><a href="#writing">Writing</a></div>
-        <a className="nav-cta" href="#contact">Let&apos;s talk <Arrow /></a>
+        <div className="nav-actions"><ThemeToggle /><a className="nav-cta" href="#contact">Let&apos;s talk <Arrow /></a></div>
       </nav>
       </div>
 
@@ -104,7 +107,7 @@ export default function Home() {
 
       <section className="writing wrap" id="writing"><span className="section-tag">08 / FROM THE NOTEBOOK</span><div className="article"><span>01</span><h3>How I Built a Browser AI Agent</h3><a href="#contact"><Arrow /></a></div><div className="article"><span>02</span><h3>Why I Built Vectorless RAG</h3><a href="#contact"><Arrow /></a></div><div className="article"><span>03</span><h3>Building AI Applications without LangChain</h3><a href="#contact"><Arrow /></a></div></section>
 
-      <footer id="contact"><div className="wrap"><span className="section-tag">09 / CONTACT</span><h2>Have a problem<br /><em>worth solving?</em></h2><a className="email" href="mailto:saikrishna.dev2001@gmail.com">saikrishna.dev2001@gmail.com <Arrow /></a><div className="footer-bottom"><span>© 2026 SAI KRISHNA MUPPURI</span><span>BUILT WITH CURIOSITY + CODE</span><div><a href="https://github.com/saikrishna1355" target="_blank" rel="noreferrer">GitHub</a><a href="https://linkedin.com/in/muppuri-sai-krishna-94a812190" target="_blank" rel="noreferrer">LinkedIn</a></div></div></div></footer>
+      <footer id="contact"><div className="wrap"><span className="section-tag">09 / CONTACT</span><h2>Have a problem<br /><em>worth solving?</em></h2><div className="contact-email"><a className="email" href="mailto:saikrishna.dev2001@gmail.com">saikrishna.dev2001@gmail.com <Arrow /></a><CopyEmail /></div><ContactModal /><div className="footer-bottom"><span>© 2026 SAI KRISHNA MUPPURI</span><span>BUILT WITH CURIOSITY + CODE</span><div><a href="https://github.com/saikrishna1355" target="_blank" rel="noreferrer">GitHub</a><a href="https://linkedin.com/in/muppuri-sai-krishna-94a812190" target="_blank" rel="noreferrer">LinkedIn</a></div></div></div></footer>
       <ChatBot />
     </main>
   );

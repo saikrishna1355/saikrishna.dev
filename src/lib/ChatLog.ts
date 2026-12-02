@@ -6,6 +6,6 @@ const ChatLogSchema = new Schema({
   response: { type: String, required: true },
   latency_ms: { type: Number },
   timestamp: { type: Date, default: Date.now },
-});
+}, { collection: "chatlogs" });
 
 export const ChatLog = mongoose.models.ChatLog || mongoose.model("ChatLog", ChatLogSchema);

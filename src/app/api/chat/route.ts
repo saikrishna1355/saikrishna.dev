@@ -68,10 +68,14 @@ export async function POST(req: NextRequest) {
   const { reply } = answer(question);
   const latency = Date.now() - start;
 
-  // Log in the background; logging must never block or fail the reply.
-  connectDB()
-    .then(() => ChatLog.create({ ip, question, response: reply, latency_ms: latency }))
-    .catch(console.error);
+  // Wait for the write so serverless runtimes do not stop it after the response.
+  // Chat still works when logging is temporarily unavailable.
+  try {
+    await connectDB();
+    await ChatLog.create({ ip, question, response: reply, latency_ms: latency });
+  } catch {
+    console.error("Chat log could not be saved.");
+  }
 
   return NextResponse.json({ reply });
 }
